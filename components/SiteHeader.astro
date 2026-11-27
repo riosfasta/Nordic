@@ -1,0 +1,72 @@
+---
+import fs from 'node:fs/promises';
+import { getActiveHeaderForTheme, defaultSampleHeaders, type HeaderConfig } from '../../../data/headers';
+import { getDataFile } from '../../../core/tenantContext';
+
+interface Props {
+  activePage?: string;
+  customConfig?: HeaderConfig;
+  theme?: string;
+}
+
+const { activePage = 'home', customConfig, theme = 'default' } = Astro.props;
+
+let headerConfig: HeaderConfig;
+if (customConfig) {
+  headerConfig = customConfig;
+} else {
+  try {
+    headerConfig = getActiveHeaderForTheme(theme);
+  } catch {
+    headerConfig = defaultSampleHeaders[0];
+  }
+}
+
+let siteConfig: any = null;
+try {
+  const raw = await fs.readFile(getDataFile('siteConfig.json'), 'utf-8');
+  siteConfig = JSON.parse(raw);
+} catch {}
+
+const brandName = siteConfig?.brandName || headerConfig?.logo?.text || 'Nordic Studio';
+const logoUrl = siteConfig?.logoUrl || headerConfig?.logo?.imageUrl || '';
+const menu = Array.isArray(headerConfig?.menu) && headerConfig.menu.length > 0
+  ? headerConfig.menu
+  : [
+      { label: 'Home', url: '/' },
+      { label: 'About', url: '/about' },
+      { label: 'Services', url: '/products' },
+      { label: 'Blog', url: '/blog' },
+      { label: 'Contact', url: '/contact' },
+    ];
+const ctaButtons = headerConfig?.actions?.buttons || [];
+---
+
+<header class="ns-site-header" style={`background:${headerConfig?.styling?.bgColor || '#ffffff'}; color:${headerConfig?.styling?.textColor || '#0f172a'}; border-bottom:1px solid ${headerConfig?.styling?.borderColor || '#e2e8f0'}; position:${headerConfig?.behavior?.sticky === false ? 'relative' : 'sticky'}; top:0; z-index:40;`}>
+  <div class="ns-container" style="display:flex; align-items:center; justify-content:space-between; min-height:72px; gap:20px;">
+    <a href="/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-weight:700; font-size:1.1rem;">
+      {logoUrl ? <img src={logoUrl} alt={brandName} style="height:34px; width:auto; border-radius:6px;" /> : null}
+      <span>{brandName}</span>
+    </a>
+
+    <nav aria-label="Primary navigation" style="display:flex; align-items:center; gap:22px; flex-wrap:wrap;">
+      {menu.map((item: any) => {
+        const href = item.url || '/';
+        const isActive = (activePage === 'home' && href === '/') || (href !== '/' && href.includes(activePage));
+        return (
+          <a href={href} style={`text-decoration:none; font-size:0.92rem; font-weight:${isActive ? '700' : '500'}; color:${isActive ? 'var(--ns-accent)' : 'inherit'};`}>
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      {ctaButtons.length > 0 ? ctaButtons.map((btn: any) => (
+        <a href={btn.url || '/contact'} class="ns-btn ns-btn-primary" style="padding:9px 16px; font-size:0.86rem;">{btn.label || 'Get Started'}</a>
+      )) : (
+        <a href="/contact" class="ns-btn ns-btn-primary" style="padding:9px 16px; font-size:0.86rem;">Get Started</a>
+      )}
+    </div>
+  </div>
+</header>

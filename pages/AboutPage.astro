@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: {
+    isCustom?: boolean;
+    html?: string;
+    css?: string;
+    title?: string;
+    description?: string;
+    keywords?: string;
+    showHeader?: boolean;
+    showFooter?: boolean;
+    schema?: any;
+    customCode?: any;
+  };
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'About — Nordic Studio'}
+  description={customData?.description || 'About Nordic Studio.'}
+  keywords={customData?.keywords || ''}
+  activePage="about"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+  schema={customData?.schema || ''}
+  pageCustomCode={customData?.customCode}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <section class="ns-section">
+      <div class="ns-container">
+        <h1>About Nordic Studio</h1>
+        <p style="color:var(--ns-muted); max-width:680px;">We are a multidisciplinary design and engineering studio focused on building fast, enduring websites.</p>
+      </div>
+    </section>
+  )}
+</Layout>

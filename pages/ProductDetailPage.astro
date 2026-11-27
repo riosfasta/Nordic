@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  product?: any;
+  customData?: any;
+}
+
+const { product, customData } = Astro.props;
+---
+
+<Layout
+  title={product?.name || customData?.title || 'Product — Nordic Studio'}
+  description={product?.description || customData?.description || ''}
+  activePage="products"
+>
+  <section class="ns-section">
+    <div class="ns-container">
+      <h1>{product?.name || 'Product Detail'}</h1>
+      <p style="color:var(--ns-muted);">{product?.description || 'Product details.'}</p>
+    </div>
+  </section>
+</Layout>

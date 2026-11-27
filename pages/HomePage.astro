@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: {
+    isCustom?: boolean;
+    html?: string;
+    css?: string;
+    title?: string;
+    description?: string;
+    keywords?: string;
+    showHeader?: boolean;
+    showFooter?: boolean;
+    schema?: any;
+    customCode?: any;
+  };
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'Nordic Studio — Digital Craft & Strategy'}
+  description={customData?.description || 'Minimalist design, clear strategy, and fast web experiences.'}
+  keywords={customData?.keywords || ''}
+  activePage="home"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+  schema={customData?.schema || ''}
+  pageCustomCode={customData?.customCode}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <>
+      <section class="ns-section">
+        <div class="ns-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:40px; align-items:center;">
+          <div>
+            <span style="display:inline-block; padding:6px 12px; border-radius:999px; background:var(--ns-accent-soft); color:var(--ns-accent); font-size:0.8rem; font-weight:700; margin-bottom:16px;">Nordic Studio</span>
+            <h1 style="font-size:clamp(2rem, 4vw, 3.2rem); margin-bottom:16px;">Calm, high-converting digital products.</h1>
+            <p style="color:var(--ns-muted); font-size:1.05rem; margin-bottom:24px;">We pair Scandinavian clarity with modern engineering to help ambitious teams launch faster.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="/contact" class="ns-btn ns-btn-primary">Start a Project</a>
+              <a href="/about" class="ns-btn ns-btn-secondary">Learn More</a>
+            </div>
+          </div>
+          <div style="background:linear-gradient(135deg, #0f766e, #115e59); color:#fff; border-radius:20px; padding:44px;">
+            <h2 style="font-size:1.5rem;">Built for Bugmega Page Editor</h2>
+            <p style="opacity:0.9; margin:0;">Edit any section visually in the Page Editor, customize your Header &amp; Footer, and publish in one click.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ns-section" style="padding-top:16px;">
+        <div class="ns-container ns-grid-3">
+          <div class="ns-card">
+            <h3>Brand &amp; Identity</h3>
+            <p style="color:var(--ns-muted); margin:0;">Cohesive visual systems designed for clarity across web and product.</p>
+          </div>
+          <div class="ns-card">
+            <h3>Web Engineering</h3>
+            <p style="color:var(--ns-muted); margin:0;">Fast, accessible pages powered by clean typography and responsive grids.</p>
+          </div>
+          <div class="ns-card">
+            <h3>Growth &amp; Content</h3>
+            <p style="color:var(--ns-muted); margin:0;">Built-in blog, catalog, and lead capture ready for every campaign.</p>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</Layout>

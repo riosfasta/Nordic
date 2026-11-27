@@ -1,0 +1,86 @@
+:root {
+  --ns-bg: #f8fafc;
+  --ns-surface: #ffffff;
+  --ns-text: #0f172a;
+  --ns-muted: #475569;
+  --ns-border: #e2e8f0;
+  --ns-accent: #0f766e;
+  --ns-accent-soft: #ccfbf1;
+  --ns-radius: 14px;
+  --ns-container: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ns-bg);
+  color: var(--ns-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.ns-container {
+  max-width: var(--ns-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ns-section {
+  padding: 72px 0;
+}
+
+.ns-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.ns-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ns-btn-primary {
+  background: var(--ns-accent);
+  color: #ffffff;
+}
+
+.ns-btn-secondary {
+  background: var(--ns-surface);
+  color: var(--ns-text);
+  border-color: var(--ns-border);
+}
+
+.ns-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.ns-card {
+  background: var(--ns-surface);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius);
+  padding: 28px;
+}
+
+/* Ensure Page Editor custom HTML blocks render cleanly */
+.custom-builder-content {
+  width: 100%;
+}

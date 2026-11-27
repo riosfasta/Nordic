@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  post?: any;
+  customData?: any;
+}
+
+const { post, customData } = Astro.props;
+---
+
+<Layout
+  title={post?.title || customData?.title || 'Article — Nordic Studio'}
+  description={post?.excerpt || customData?.description || ''}
+  activePage="blog"
+>
+  <article class="ns-section">
+    <div class="ns-container" style="max-width:780px;">
+      <h1>{post?.title || 'Article'}</h1>
+      <div set:html={post?.content || '<p>Post content.</p>'} />
+    </div>
+  </article>
+</Layout>

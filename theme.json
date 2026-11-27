@@ -1,0 +1,12 @@
+{
+  "name": "Nordic Studio",
+  "version": "1.0.0",
+  "description": "Clean Scandinavian agency & SaaS theme with full Bugmega Page Editor, Header Builder, and Footer Builder support.",
+  "category": "Agency & Portfolio",
+  "baseTheme": "custom",
+  "author": "Bugmega",
+  "accentColor": "#0f766e",
+  "fontHeading": "Plus Jakarta Sans",
+  "fontBody": "Inter",
+  "previewImage": "preview.png"
+}

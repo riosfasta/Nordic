@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: {
+    isCustom?: boolean;
+    html?: string;
+    css?: string;
+    title?: string;
+    description?: string;
+    keywords?: string;
+    showHeader?: boolean;
+    showFooter?: boolean;
+    schema?: any;
+    customCode?: any;
+  };
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'Blog — Nordic Studio'}
+  description={customData?.description || 'Latest articles and insights.'}
+  keywords={customData?.keywords || ''}
+  activePage="blog"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+  schema={customData?.schema || ''}
+  pageCustomCode={customData?.customCode}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <section class="ns-section">
+      <div class="ns-container">
+        <h1>Journal &amp; Insights</h1>
+        <p style="color:var(--ns-muted);">Stories, guides, and product updates from our team.</p>
+      </div>
+    </section>
+  )}
+</Layout>
